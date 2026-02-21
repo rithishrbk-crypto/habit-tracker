@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitFlow — Track Your Habits</title>
+    <meta name="description" content="A beautiful habit tracker app to build streaks and track your daily progress." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <!-- Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🌊</span>
+                    <span class="logo-text">HabitFlow</span>
+                </div>
+                <p class="header-date" id="headerDate"></p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <span class="stat-num" id="completedCount">0</span>
+                    <span class="stat-label">Done</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-num" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="user-menu">
+                    <div class="user-avatar" id="userAvatar" title=""></div>
+                    <button class="signout-btn" id="signoutBtn" title="Sign out">↩</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Daily Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="progress-label">Today's Progress</span>
+                <span class="progress-pct" id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+        </div>
+
+        <!-- Add Habit Form -->
+        <div class="add-section">
+            <form class="add-form" id="addHabitForm">
+                <div class="emoji-picker-wrapper">
+                    <button type="button" class="emoji-btn" id="emojiBtn">😊</button>
+                    <div class="emoji-dropdown" id="emojiDropdown">
+                        <span class="emoji-opt" data-emoji="😊">😊</span>
+                        <span class="emoji-opt" data-emoji="💪">💪</span>
+                        <span class="emoji-opt" data-emoji="📚">📚</span>
+                        <span class="emoji-opt" data-emoji="🏃">🏃</span>
+                        <span class="emoji-opt" data-emoji="🧘">🧘</span>
+                        <span class="emoji-opt" data-emoji="💧">💧</span>
+                        <span class="emoji-opt" data-emoji="🍎">🍎</span>
+                        <span class="emoji-opt" data-emoji="🎯">🎯</span>
+                        <span class="emoji-opt" data-emoji="✍️">✍️</span>
+                        <span class="emoji-opt" data-emoji="🎵">🎵</span>
+                        <span class="emoji-opt" data-emoji="🌙">🌙</span>
+                        <span class="emoji-opt" data-emoji="☀️">☀️</span>
+                        <span class="emoji-opt" data-emoji="🧹">🧹</span>
+                        <span class="emoji-opt" data-emoji="🐾">🐾</span>
+                        <span class="emoji-opt" data-emoji="💊">💊</span>
+                        <span class="emoji-opt" data-emoji="🧠">🧠</span>
+                    </div>
+                </div>
+                <input type="text" class="habit-input" id="habitInput" placeholder="Add a new habit..." maxlength="40"
+                    autocomplete="off" />
+                <button type="submit" class="add-btn" id="addBtn">
+                    <span>+ Add</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Habits Grid -->
+        <main class="habits-section">
+            <div class="habits-grid" id="habitsGrid">
+                <!-- Habit cards injected by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🌱</div>
+                <h2>No habits yet</h2>
+                <p>Add your first habit above to start growing your streaks!</p>
+            </div>
+        </main>
+
+        <!-- Weekly Overview -->
+        <section class="weekly-section" id="weeklySection" style="display:none;">
+            <h3 class="section-title">This Week</h3>
+            <div class="weekly-grid" id="weeklyGrid"></div>
+        </section>
+
+        <footer class="footer">
+            <p>Keep showing up — every day counts 🔥</p>
+        </footer>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">🗑️</div>
+            <h3>Delete Habit?</h3>
+            <p id="modalHabitName"></p>
+            <p class="modal-sub">This will also delete all streak data.</p>
+            <div class="modal-actions">
+                <button class="modal-cancel" id="modalCancel">Cancel</button>
+                <button class="modal-confirm" id="modalConfirm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

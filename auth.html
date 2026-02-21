@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HabitFlow — Sign In</title>
+    <meta name="description" content="Sign in to HabitFlow to track your daily habits and streaks." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="auth.css" />
+</head>
+
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="auth-wrapper">
+        <!-- Branding -->
+        <div class="brand">
+            <span class="logo-icon">🌊</span>
+            <span class="logo-text">HabitFlow</span>
+        </div>
+        <p class="brand-sub">Build habits. Track streaks. Level up.</p>
+
+        <!-- Card -->
+        <div class="auth-card">
+            <!-- Tabs -->
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+                <button class="tab-btn" id="tabSignUp" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Error Banner -->
+            <div class="error-banner" id="errorBanner" style="display:none;"></div>
+
+            <!-- Sign In Form -->
+            <form class="auth-form" id="signinForm" onsubmit="handleSignIn(event)">
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <input type="email" class="field-input" id="siEmail" placeholder="you@example.com" required
+                        autocomplete="email" />
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <input type="password" class="field-input" id="siPassword" placeholder="••••••••" required
+                        autocomplete="current-password" />
+                    <button type="button" class="forgot-link" id="forgotBtn" onclick="handleForgotPassword()">Forgot
+                        password?</button>
+                </div>
+                <button type="submit" class="primary-btn" id="signinBtn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-spinner" style="display:none;">⏳</span>
+                </button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form class="auth-form" id="signupForm" style="display:none;" onsubmit="handleSignUp(event)">
+                <div class="field-group">
+                    <label class="field-label">Full Name</label>
+                    <input type="text" class="field-input" id="suName" placeholder="Your name" required
+                        autocomplete="name" />
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Email</label>
+                    <input type="email" class="field-input" id="suEmail" placeholder="you@example.com" required
+                        autocomplete="email" />
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Password</label>
+                    <input type="password" class="field-input" id="suPassword" placeholder="Min. 6 characters" required
+                        minlength="6" autocomplete="new-password" />
+                </div>
+                <button type="submit" class="primary-btn" id="signupBtn">
+                    <span class="btn-text">Create Account</span>
+                    <span class="btn-spinner" style="display:none;">⏳</span>
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <!-- Google Sign In -->
+            <button class="google-btn" id="googleBtn" onclick="handleGoogleSignIn()">
+                <svg width="20" height="20" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M47.532 24.552c0-1.636-.132-3.2-.396-4.704H24.48v8.892h12.932c-.564 2.988-2.22 5.52-4.716 7.224v6h7.632c4.464-4.116 7.204-10.188 7.204-17.412z"
+                        fill="#4285F4" />
+                    <path
+                        d="M24.48 48c6.48 0 11.916-2.148 15.888-5.832l-7.632-6c-2.148 1.44-4.896 2.292-8.256 2.292-6.348 0-11.724-4.284-13.644-10.056H2.952v6.192C6.912 42.972 15.072 48 24.48 48z"
+                        fill="#34A853" />
+                    <path
+                        d="M10.836 28.404A14.4 14.4 0 0 1 10.08 24c0-1.524.264-3 .756-4.404v-6.192H2.952A23.94 23.94 0 0 0 .48 24c0 3.876.924 7.548 2.472 10.596l7.884-6.192z"
+                        fill="#FBBC05" />
+                    <path
+                        d="M24.48 9.54c3.576 0 6.78 1.224 9.3 3.636l6.972-6.972C36.396 2.388 30.96 0 24.48 0 15.072 0 6.912 5.028 2.952 13.404l7.884 6.192C12.756 13.824 18.132 9.54 24.48 9.54z"
+                        fill="#EA4335" />
+                </svg>
+                <span>Continue with Google</span>
+            </button>
+        </div>
+
+        <p class="footer-note">By signing in, you agree to keep building great habits 🔥</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-auth.js"></script>
+</body>
+
+</html>
